@@ -1,8 +1,10 @@
 {% extends "base.html" %}
-
+{% load static %}
 
 {% block content %}
-
+{% for movie in movies_list %}
+ <h1>{{ movie.title }}</h1>
+ {% endfor %}
 <!-- =====================================================================
        PAGE 1: HOMEPAGE  (Django: templates/movies/home.html)
        ===================================================================== -->
