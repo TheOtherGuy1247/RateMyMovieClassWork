@@ -3,8 +3,30 @@
 
 {% block content %}
 {% for movie in movies_list %}
- <h1>{{ movie.title }}</h1>
+ <a href="{% url 'movie_detail' slug=movie.slug %}">
+   <h1>{{ movie.title }}</h1>
+ </a>
  {% endfor %}
+
+ <hr>
+ {% for movie in movies_list_1 %}
+  <h1>{{ movie.title }}</h1>
+ {% endfor %}
+</hr>
+
+<hr>
+<h1 style="color: blue;">Comedy</h1>
+ {% for movie in movies_list_2 %}
+  <h1>{{ movie.title }}</h1>
+ {% endfor %}
+</hr>
+
+<hr>
+<h1 style="color: red;">Drama</h1>
+ {% for movie in movies_list_3 %}
+  <h1>{{ movie.title }}</h1>
+ {% endfor %}
+</hr>
 <!-- =====================================================================
        PAGE 1: HOMEPAGE  (Django: templates/movies/home.html)
        ===================================================================== -->

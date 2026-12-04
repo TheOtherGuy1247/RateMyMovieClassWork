@@ -4,4 +4,5 @@ from . import views
 urlpatterns = [
     path("", views.HomeView.as_view(), name="home"),
     path("usersignup/", views.UsersingupView.as_view(), name="usersignup"),
+    path("movie/<slug:slug>/", views.MovieDetailView.as_view(), name="movie_detail"),
 ]

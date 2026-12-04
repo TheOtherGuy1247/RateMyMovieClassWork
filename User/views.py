@@ -43,5 +43,18 @@ class HomeView(ListView):
         context = super().get_context_data(**kwargs)
 
         context['genres'] = Genre.objects.all()
-        context['movies_list'] = Movie.objects.filter(is_featured=True).order_by('-created_at')[:3]  # Get the latest 10 movies
+        context['movies_list_featured'] = Movie.objects.filter(is_featured=True).order_by('-created_at')[:5]  # Get the latest 5 featured movies
+        context['movies_list'] = Movie.objects.all().order_by('-created_at')[:18]  # Get the latest 10 movies
+        context['movies_list_1'] = Movie.objects.filter(genres__name='Action').order_by('-created_at')[:3]  # Get the latest 10 movies
+        context['movies_list_2'] = Movie.objects.filter(genres__name='Comedy').order_by('-created_at')[:3]  # Get the latest 10 movies
+        context['movies_list_3'] = Movie.objects.filter(genres__name='Drama').order_by('-created_at')[:3]  # Get the latest 10 movies
+
         return context
+
+
+class MovieDetailView(ListView):
+    model = Movie
+    template_name = 'movie_detail.html'
+    context_object_name = 'movie'
+    slug_field = 'slug'
+    slug_url_kwarg = 'slug'
